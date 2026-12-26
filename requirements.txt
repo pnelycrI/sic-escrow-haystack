@@ -1,0 +1,2 @@
+haystack-ai>=2.12
+mcp-haystack>=0.4

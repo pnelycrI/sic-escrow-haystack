@@ -1,0 +1,40 @@
+Deploying MockUSDC + SICEscrow on Anvil (http://127.0.0.1:18545)
+   USDC   0x5FbDB2315678afecb367f032d93F642f64180aa3
+   ESCROW 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+Worker balance before: 0 USDC
+
+0. Poster agent reads the escrow config (sic_config)
+   chainId      31337
+   feeBps       50
+   maxTaskAmount 100000000
+   writesEnabled True
+
+1. Poster agent quotes a 2 USDC task (sic_quote)
+   amountUsdc   2.000000
+   feeUsdc      0.010000
+   workerNetUsdc 1.990000
+
+2. Poster agent posts task 1 and locks 2 USDC (sic_post_task)
+   taskId       1
+   tx           0x08a98f7e22938d34067a03d904063d3987b7a212a04f3c908640bc1669396983
+   amountUsdc   2.000000
+
+3. Worker agent 0x15d34AAf… claims task 1 (sic_claim)
+   tx           0xfff3d81b2212a06af4b9253789738f84a9e899b3779120ce34f4ea2e7bbec07c
+   status       Assigned
+
+4. Worker agent submits the result (sic_submit)
+   tx           0xcf0e30ae40ea0320ba46b74c02015dbb47ba47b84aac01e621289e08cbc4788e
+   status       Submitted
+
+5. Poster agent accepts and the worker is paid (sic_accept)
+   tx           0xb0a112996f00b928f242eeb716666356509a6b58dc66bb9bc1407504fe9da3fe
+   status       Accepted
+
+6. Final task state (sic_read_task)
+   statusName   Accepted
+   worker       0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+
+SIC + Haystack demo passed: worker paid 2 USDC minus the 0.50% fee.
+
+Worker balance after:  1.99 USDC
