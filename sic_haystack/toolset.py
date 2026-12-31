@@ -1,7 +1,7 @@
 """Build a Haystack MCPToolset that talks to SIC through the sic-escrow-mcp server.
 
-The server runs either as `npx -y sic-escrow-mcp@0.1.1` (pinned) or, for real funds, from a local
-audit-clean install made by install_audited_server() (same version, zod overridden to ^4.6.7).
+The server runs either as `npx -y sic-escrow-mcp@0.1.2` (pinned) or, for real funds, from a local
+audit-clean install made by install_audited_server() (same version, zod and ws overridden to patched releases).
 
 Safe by default:
 - read-only unless allow_writes=True (sic-escrow-mcp still caps each task at SIC_MCP_MAX_TASK_USDC);
@@ -27,7 +27,7 @@ WRITE_TOOLS = [
     "sic_finalize", "sic_dispute", "sic_resolve", "sic_refund", "sic_cancel",
 ]
 BASE_MAINNET = 8453
-PINNED_PACKAGE = "sic-escrow-mcp@0.1.1"
+PINNED_PACKAGE = "sic-escrow-mcp@0.1.2"
 NODE_MANIFEST = Path(__file__).with_name("node") / "package.json"
 
 
@@ -50,7 +50,7 @@ def server_command(*, package: str = PINNED_PACKAGE, server_dir: str | os.PathLi
 
 
 def install_audited_server(server_dir: str | os.PathLike, *, audit: bool = True) -> Path:
-    """Install the pinned SIC MCP server into server_dir with zod overridden to ^4.6.7.
+    """Install the pinned SIC MCP server into server_dir with zod (^4.6.7) and ws (^8.23.4) overridden.
 
     Runs `npm install` from the bundled package.json, then `npm audit` (raises if anything is
     reported). Pass the returned path as sic_toolset(server_dir=...).

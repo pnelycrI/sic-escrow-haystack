@@ -2,6 +2,6 @@
   "name": "sic-haystack-server",
   "private": true,
   "description": "Pinned, audit-clean install of the SIC MCP server for sic_haystack (sic_toolset(server_dir=...)).",
-  "dependencies": { "sic-escrow-mcp": "0.1.1" },
-  "overrides": { "zod": "^4.6.7" }
+  "dependencies": { "sic-escrow-mcp": "0.1.2" },
+  "overrides": { "zod": "^4.6.7", "ws": "^8.23.4" }
 }

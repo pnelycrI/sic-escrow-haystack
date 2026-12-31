@@ -43,7 +43,7 @@ def test_key_must_exist_and_is_not_inlined(monkeypatch):
 def test_default_server_is_pinned(monkeypatch):
     monkeypatch.setattr(ts.shutil, "which", lambda c: "/usr/bin/" + c)
     cmd, args = ts.server_command()
-    assert cmd == "npx" and args == ["-y", "sic-escrow-mcp@0.1.1"]
+    assert cmd == "npx" and args == ["-y", "sic-escrow-mcp@0.1.2"]
 
 
 def test_server_dir_uses_local_install(monkeypatch, tmp_path):
@@ -59,5 +59,5 @@ def test_server_dir_uses_local_install(monkeypatch, tmp_path):
 def test_bundled_manifest_pins_server_and_overrides_zod():
     import json
     m = json.loads(ts.NODE_MANIFEST.read_text())
-    assert m["dependencies"]["sic-escrow-mcp"] == "0.1.1"
+    assert m["dependencies"]["sic-escrow-mcp"] == "0.1.2"
     assert m["overrides"]["zod"].startswith("^4.6")
